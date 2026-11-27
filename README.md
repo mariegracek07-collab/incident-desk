@@ -1,8 +1,8 @@
 # Incident Desk — Django Course Starter
 
-A small, working incident-management application for an application-security capstone. Start with a safe private reporting workflow, push it to your personal GitHub repository, deploy it, and add functionality and security automation over six weeks.
+A Django incident-management application for an application-security course. It includes a public CV-style landing page, private incident reporting, a separate application-administrator permission, and a GitHub Actions test workflow. Personal CV details and hosted GitHub/Vercel configuration still need to be supplied by the student.
 
-**Version 0:** login/logout, private incident creation/list/detail, administrator-managed accounts, migrations, synthetic local sample records, and automated security regression tests. No public registration, file uploads, email, analyst assignment, comments or status workflow yet.
+Includes login/logout, private incident creation/list/detail, an application-admin role that can delete incidents, migrations, synthetic local sample records, and automated security regression tests. The requested course accounts can be created with `python manage.py create_course_accounts` after setting its two password environment variables. No public registration, file uploads, email, analyst assignment, comments or status workflow yet.
 
 ![Incident Desk workspace](docs/images/workspace.png)
 

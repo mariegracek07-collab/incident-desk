@@ -1,13 +1,18 @@
 from django.contrib import messages
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.urls import reverse
-from django.views.generic import CreateView, DetailView, ListView
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.urls import reverse, reverse_lazy
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, TemplateView
 from .forms import IncidentForm
 from .models import Incident
 
+class HomeView(TemplateView):
+    template_name = "home.html"
+
 class OwnedIncidentsMixin(LoginRequiredMixin):
     def get_queryset(self):
-        # This filter is required on detail views as well as the list.
+        if self.request.user.has_perm("incidents.delete_any_incident"):
+            return Incident.objects.all()
+        # Keep both list and detail views scoped to the signed-in reporter.
         return Incident.objects.filter(created_by=self.request.user)
 
 class IncidentListView(OwnedIncidentsMixin, ListView):
@@ -16,10 +21,26 @@ class IncidentListView(OwnedIncidentsMixin, ListView):
     context_object_name = "incidents"
     paginate_by = 10
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["is_incident_admin"] = self.request.user.has_perm("incidents.delete_any_incident")
+        return context
+
 class IncidentDetailView(OwnedIncidentsMixin, DetailView):
     model = Incident
     template_name = "incidents/detail.html"
     context_object_name = "incident"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["is_incident_admin"] = self.request.user.has_perm("incidents.delete_any_incident")
+        return context
+
+class IncidentDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
+    model = Incident
+    permission_required = "incidents.delete_any_incident"
+    template_name = "incidents/confirm_delete.html"
+    success_url = reverse_lazy("incidents:list")
 
 class IncidentCreateView(LoginRequiredMixin, CreateView):
     model = Incident

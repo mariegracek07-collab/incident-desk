@@ -11,6 +11,7 @@ class Incident(models.Model):
     class Meta:
         ordering = ["-created_at", "-pk"]
         indexes = [models.Index(fields=["created_by", "-created_at"], name="incident_owner_created_idx")]
+        permissions = [("delete_any_incident", "Can delete any incident in the application")]
 
     @property
     def reference(self):
