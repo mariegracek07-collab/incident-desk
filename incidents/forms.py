@@ -12,5 +12,5 @@ class IncidentForm(forms.ModelForm):
         }
         help_texts = {
             "title": "3–150 characters.",
-            "description": "3–5,000 characters. Use plain text; do not enter passwords or personal data.",
+            "description": "Required; up to 5,000 characters. Use plain text; do not enter passwords or personal data.",
         }
