@@ -34,8 +34,8 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
-LANGUAGE_CODE = "en-us"
-TIME_ZONE = "UTC"
+LANGUAGE_CODE = "fr-fr"
+TIME_ZONE = "Africa/Abidjan"
 USE_I18N = True
 USE_TZ = True
 STATIC_URL = "/static/"
@@ -44,7 +44,7 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "incidents:list"
-LOGOUT_REDIRECT_URL = "login"
+LOGOUT_REDIRECT_URL = "home"
 SESSION_COOKIE_NAME = "incidentdesk_session"
 CSRF_COOKIE_NAME = "incidentdesk_csrf"
 SESSION_COOKIE_HTTPONLY = True

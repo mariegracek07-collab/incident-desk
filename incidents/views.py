@@ -1,12 +1,25 @@
 from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.urls import reverse, reverse_lazy
-from django.views.generic import CreateView, DeleteView, DetailView, ListView, TemplateView
+from django.views.generic import CreateView, DeleteView, DetailView, FormView, ListView, TemplateView
 from .forms import IncidentForm
 from .models import Incident
 
 class HomeView(TemplateView):
     template_name = "home.html"
+
+class RegisterView(FormView):
+    template_name = "registration/register.html"
+    form_class = UserCreationForm
+    success_url = reverse_lazy("incidents:list")
+
+    def form_valid(self, form):
+        user = form.save()
+        login(self.request, user)
+        messages.success(self.request, "Votre compte est prêt. Vous pouvez créer votre premier signalement.")
+        return super().form_valid(form)
 
 class OwnedIncidentsMixin(LoginRequiredMixin):
     def get_queryset(self):

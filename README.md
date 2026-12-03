@@ -1,8 +1,8 @@
-# Incident Desk — Django Course Starter
+# Portfolio et Incident Desk — Kouadio Marie-Grace Khady
 
-A Django incident-management application for an application-security course. It includes a public CV-style landing page, private incident reporting, a separate application-administrator permission, and a GitHub Actions test workflow. Personal CV details and hosted GitHub/Vercel configuration still need to be supplied by the student.
+A Django portfolio for Kouadio Marie-Grace Khady with a public CV, portrait and downloadable résumé, plus a private incident-reporting workspace. It includes public reporter registration, owner-scoped incidents, a separate application-administrator permission, and automated security checks.
 
-Includes login/logout, private incident creation/list/detail, an application-admin role that can delete incidents, migrations, synthetic local sample records, and automated security regression tests. The requested course accounts can be created with `python manage.py create_course_accounts` after setting its two password environment variables. No public registration, file uploads, email, analyst assignment, comments or status workflow yet.
+Includes registration, login/logout, private incident creation/list/detail, an application-admin role that can delete incidents, migrations, synthetic local sample records, and automated security regression tests. New public accounts are ordinary reporters and cannot grant themselves administrator permissions. The requested course accounts can also be created with `python manage.py create_course_accounts` after setting its two password environment variables. No file uploads, email, analyst assignment, comments or status workflow yet.
 
 ![Incident Desk workspace](docs/images/workspace.png)
 
@@ -69,7 +69,7 @@ This command creates two synthetic records once, creates no accounts/passwords, 
 
 ## 3. Try the workflow
 
-1. Sign in as your reporter.
+1. Create a reporter account from the public registration page, then sign in.
 2. Create an incident with a title and description using synthetic information.
 3. Open the report from the register.
 4. Create a second normal user through admin; verify their register does not show the first reporter's incident.

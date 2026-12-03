@@ -1,9 +1,13 @@
 {% load static %}<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Incident Desk{% endblock %}</title><link rel="stylesheet" href="{% static 'css/app.css' %}"><link rel="stylesheet" href="{% static 'css/cv.css' %}"></head>
-<body><a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="header-inner"><a class="brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">i.</span> Incident Desk</a>
-<nav class="account-nav" aria-label="Main navigation"><a class="nav-link" href="{% url 'home' %}">CV</a><a class="nav-link" href="{% url 'incidents:list' %}">Incidents</a>{% if user.is_authenticated %}<span class="identity">{{ user.get_username }}</span>
-<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="button-quiet" type="submit">Log out <span aria-hidden="true">↗</span></button></form>{% else %}<a class="nav-link" href="{% url 'login' %}">Sign in</a>{% endif %}</nav></div></header>
-<main id="main" class="page-shell">{% if messages %}<div class="messages" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
-<footer class="site-footer"><span>Incident Desk</span><span>Course workspace · Synthetic data only</span></footer></body></html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b35"><meta name="description" content="Portfolio de Kouadio Marie-Grace Khady et présentation du projet Incident Desk.">
+<title>{% block title %}Kouadio Marie-Grace Khady · Portfolio{% endblock %}</title><link rel="stylesheet" href="{% static 'css/app.css' %}"><link rel="stylesheet" href="{% static 'css/cv.css' %}"></head>
+<body><a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="{% url 'home' %}" aria-label="Accueil, Kouadio Marie-Grace Khady"><img class="brand-avatar" src="{% static 'images/cv-photo.jpeg' %}" alt=""><span class="brand-copy"><strong>Marie-Grace Khady</strong><small>Génie informatique · Portfolio</small></span></a>
+<nav class="account-nav" aria-label="Navigation principale"><a class="nav-link" href="{% url 'home' %}">Accueil</a><a class="nav-link" href="{% url 'home' %}#formation">Parcours</a><a class="nav-link" href="{% url 'home' %}#competences">Compétences</a><a class="nav-link nav-project" href="{% url 'incidents:list' %}">Incident Desk</a>
+{% if user.is_authenticated %}<a class="nav-link" href="{% url 'incidents:list' %}">Mon espace</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="button-quiet" type="submit">Déconnexion</button></form>{% else %}<a class="nav-link" href="{% url 'login' %}">Connexion</a><a class="nav-register" href="{% url 'register' %}">Créer un compte</a>{% endif %}</nav>
+</div></header>
+<main id="main" class="page-shell">{% if messages %}<div class="messages" role="status" aria-live="polite">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
+<footer class="site-footer"><div class="footer-identity"><img src="{% static 'images/cv-photo.jpeg' %}" alt=""><span><strong>Kouadio Marie-Grace Khady</strong><small>Étudiante en génie informatique · Abidjan</small></span></div><div class="footer-links"><a href="mailto:mariegracek07@gmail.com">Me contacter</a><a href="{% static 'documents/CV-Marie-Grace-Kouadio.docx' %}" download>Télécharger mon CV</a><a href="{% url 'home' %}">Retour à l’accueil</a></div></footer>
+</body></html>

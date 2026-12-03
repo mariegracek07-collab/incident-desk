@@ -22,9 +22,9 @@ Set environment variables explicitly:
 
 Generate the secret with `python -c "import secrets; print(secrets.token_urlsafe(50))"` and copy it privately to Vercel. Never commit it. Different preview and production environments should have separate secrets/databases. The local .env is not uploaded.
 
-Production settings require these variables, refuse SQLite/wildcard hosts, use secure cookies and TLS database access. They trust X-Forwarded-Proto only behind the deployment platform's trusted proxy. Do not use this proxy trust configuration on an arbitrary directly exposed server.
+Production settings require these variables, refuse SQLite/wildcard hosts, use secure cookies and TLS database access. Vercel's exact runtime domains (`VERCEL_URL`, `VERCEL_BRANCH_URL`, and `VERCEL_PROJECT_PRODUCTION_URL`) are also added to the Django host and HTTPS CSRF allowlists. This supports the deployment-specific URL without trusting other `*.vercel.app` projects. They trust X-Forwarded-Proto only behind the deployment platform's trusted proxy. Do not use this proxy trust configuration on an arbitrary directly exposed server.
 
-If you do not know the final project hostname until the first deployment, create/import the project, obtain its assigned name, then set the exact host/origin and redeploy. An initial configuration error is preferable to allowing every hostname. Add any specific preview hostname deliberately; do not automatically trust every *.vercel.app site.
+If you do not know the final project hostname until the first deployment, create/import the project, obtain its assigned name, then set the exact host/origin and redeploy. An initial configuration error is preferable to allowing every hostname. Vercel's current deployment and branch hostnames are admitted as exact values at runtime; do not add a wildcard or automatically trust every `*.vercel.app` site. Keep preview databases and secrets separate from production.
 
 ## 2. Apply the schema deliberately
 
@@ -48,6 +48,7 @@ The starter does **not** migrate during the build: preview builds must not race 
 Deploy through the connected repository. Check build logs and record the commit. Verify:
 
 - Login page and stylesheet load with HTTPS.
+- Public registration creates a normal reporter account without staff or administrator permissions.
 - Your private administrator can create a normal course reporter.
 - Reporter can create/view its own synthetic record.
 - A second reporter cannot open the first record's direct URL.

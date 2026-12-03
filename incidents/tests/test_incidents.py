@@ -5,6 +5,55 @@ from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from incidents.models import Incident
 
+class CvPageTests(TestCase):
+    def test_homepage_displays_cv_content_without_placeholders(self):
+        response = self.client.get(reverse("home"))
+        self.assertEqual(response.status_code, 200)
+        for item in (
+            "Kouadio Marie-Grace Khady",
+            "Licence 3 en Génie informatique",
+            "MTN Group",
+            "Compagnie Ivoirienne d’Électricité",
+            "Green Eco",
+            "SODECIE/CIE Connexion",
+            "mariegracek07@gmail.com",
+        ):
+            with self.subTest(item=item):
+                self.assertContains(response, item)
+        self.assertNotContains(response, "À compléter")
+        self.assertContains(response, "images/cv-photo.jpeg")
+        self.assertContains(response, "documents/CV-Marie-Grace-Kouadio.docx")
+        self.assertContains(response, "Incident Desk")
+
+class RegistrationTests(TestCase):
+    def test_registration_page_is_public_and_reaches_login(self):
+        response = self.client.get(reverse("register"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Créer un compte")
+        self.assertContains(response, reverse("login"))
+
+    def test_registration_creates_private_reporter_and_signs_in(self):
+        response = self.client.post(reverse("register"), {
+            "username": "nouveau-membre",
+            "password1": "UnePhraseLongue!2026",
+            "password2": "UnePhraseLongue!2026",
+        })
+        self.assertRedirects(response, reverse("incidents:list"))
+        user = get_user_model().objects.get(username="nouveau-membre")
+        self.assertFalse(user.is_staff)
+        self.assertFalse(user.is_superuser)
+        self.assertTrue(self.client.session.get("_auth_user_id"))
+        self.assertEqual(self.client.get(reverse("incidents:list")).status_code, 200)
+
+    def test_registration_rejects_weak_passwords(self):
+        response = self.client.post(reverse("register"), {
+            "username": "membre-faible",
+            "password1": "123",
+            "password2": "123",
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(get_user_model().objects.filter(username="membre-faible").exists())
+
 class IncidentSecurityTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -133,7 +182,7 @@ class SessionTests(TestCase):
 
     def test_invalid_login_is_generic(self):
         response = self.client.post(reverse("login"), {"username": "reporter", "password": "wrong"})
-        self.assertContains(response, "Check your username and password.")
+        self.assertContains(response, "Vérifiez le nom d’utilisateur et le mot de passe.")
         self.assertNotIn("_auth_user_id", self.client.session)
 
     def test_login_rotates_existing_session_key(self):
